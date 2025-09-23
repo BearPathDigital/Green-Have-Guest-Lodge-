@@ -1494,145 +1494,145 @@
       </div>
     </footer>
 
-    <script>
-      // Loading animation
-      window.addEventListener("load", () => {
-        const loading = document.getElementById("loading");
-        setTimeout(() => {
-          loading.classList.add("hidden");
-        }, 1000);
-      });
+   <script>
+  // Loading animation
+  window.addEventListener("load", () => {
+    const loading = document.getElementById("loading");
+    setTimeout(() => {
+      loading.classList.add("hidden");
+    }, 1000);
+  });
 
-      // Mobile menu toggle
-      const hamburger = document.getElementById("hamburger");
-      const navMenu = document.getElementById("nav-menu");
+  // Mobile menu toggle
+  const hamburger = document.getElementById("hamburger");
+  const navMenu = document.getElementById("nav-menu");
 
-      hamburger.addEventListener("click", () => {
-        navMenu.classList.toggle("active");
-        hamburger.classList.toggle("active");
-      });
+  hamburger.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+    hamburger.classList.toggle("active");
+  });
 
-      // Close mobile menu when clicking on nav links
-      document.querySelectorAll(".nav-menu a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navMenu.classList.remove("active");
-          hamburger.classList.remove("active");
+  // Close mobile menu when clicking on nav links
+  document.querySelectorAll(".nav-menu a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("active");
+      hamburger.classList.remove("active");
+    });
+  });
+
+  // Header scroll effect
+  const header = document.getElementById("header");
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 100) {
+      header.classList.add("scrolled");
+    } else {
+      header.classList.remove("scrolled");
+    }
+  });
+
+  // Smooth scrolling for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute("href"));
+      if (target) {
+        const offsetTop = target.offsetTop - 90;
+        window.scrollTo({
+          top: offsetTop,
+          behavior: "smooth",
         });
-      });
+      }
+    });
+  });
 
-      // Header scroll effect
-      const header = document.getElementById("header");
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 100) {
-          header.classList.add("scrolled");
-        } else {
-          header.classList.remove("scrolled");
-        }
-      });
+  // Scroll reveal animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px",
+  };
 
-      // Smooth scrolling for anchor links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            const offsetTop = target.offsetTop - 90;
-            window.scrollTo({
-              top: offsetTop,
-              behavior: "smooth",
-            });
-          }
-        });
-      });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+      }
+    });
+  }, observerOptions);
 
-      // Scroll reveal animations
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
-      };
+  document.querySelectorAll(".scroll-reveal").forEach((el) => {
+    observer.observe(el);
+  });
 
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-          }
-        });
-      }, observerOptions);
+  // Form submission with enhanced validation
+  document
+    .getElementById("booking-form")
+    .addEventListener("submit", function (e) {
+      e.preventDefault();
 
-      document.querySelectorAll(".scroll-reveal").forEach((el) => {
-        observer.observe(el);
-      });
+      const formData = new FormData(this);
+      const firstName = formData.get("firstName");
+      const lastName = formData.get("lastName");
+      const email = formData.get("email");
+      const checkIn = formData.get("checkIn");
+      const checkOut = formData.get("checkOut");
+      const roomType = formData.get("roomType");
 
-      // Form submission with enhanced validation
-      document
-        .getElementById("booking-form")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
+      // Enhanced validation
+      if (!firstName || !lastName || !email || !checkIn || !checkOut) {
+        showNotification("Please fill in all required fields.", "error");
+        return;
+      }
 
-          const formData = new FormData(this);
-          const firstName = formData.get("firstName");
-          const lastName = formData.get("lastName");
-          const email = formData.get("email");
-          const checkIn = formData.get("checkIn");
-          const checkOut = formData.get("checkOut");
-          const roomType = formData.get("roomType");
+      // Date validation
+      const checkInDate = new Date(checkIn);
+      const checkOutDate = new Date(checkOut);
+      const today = new Date();
 
-          // Enhanced validation
-          if (!firstName || !lastName || !email || !checkIn || !checkOut) {
-            showNotification("Please fill in all required fields.", "error");
-            return;
-          }
+      if (checkInDate < today) {
+        showNotification("Check-in date cannot be in the past.", "error");
+        return;
+      }
 
-          // Date validation
-          const checkInDate = new Date(checkIn);
-          const checkOutDate = new Date(checkOut);
-          const today = new Date();
+      if (checkOutDate <= checkInDate) {
+        showNotification(
+          "Check-out date must be after check-in date.",
+          "error"
+        );
+        return;
+      }
 
-          if (checkInDate < today) {
-            showNotification("Check-in date cannot be in the past.", "error");
-            return;
-          }
+      // Calculate stay duration
+      const stayDays = Math.ceil(
+        (checkOutDate - checkInDate) / (1000 * 60 * 60 * 24)
+      );
 
-          if (checkOutDate <= checkInDate) {
-            showNotification(
-              "Check-out date must be after check-in date.",
-              "error"
-            );
-            return;
-          }
+      const submitBtn = this.querySelector(".submit-btn");
+      const originalText = submitBtn.textContent;
 
-          // Calculate stay duration
-          const stayDays = Math.ceil(
-            (checkOutDate - checkInDate) / (1000 * 60 * 60 * 24)
-          );
+      submitBtn.textContent = "Processing Your Request...";
+      submitBtn.disabled = true;
+      submitBtn.style.background = "linear-gradient(135deg, #666, #888)";
 
-          const submitBtn = this.querySelector(".submit-btn");
-          const originalText = submitBtn.textContent;
+      // Simulate booking API call
+      setTimeout(() => {
+        const roomTypeText = roomType
+          ? `for a ${roomType.replace("-", " ")}`
+          : "";
+        showNotification(
+          `Thank you, ${firstName}! Your booking inquiry ${roomTypeText} from ${checkIn} to ${checkOut} (${stayDays} nights) has been received. Our reservations team will contact you within 2 hours to confirm availability and finalize your luxury stay.`,
+          "success"
+        );
+        this.reset();
+        submitBtn.textContent = originalText;
+        submitBtn.disabled = false;
+        submitBtn.style.background = "";
+      }, 2000);
+    });
 
-          submitBtn.textContent = "Processing Your Request...";
-          submitBtn.disabled = true;
-          submitBtn.style.background = "linear-gradient(135deg, #666, #888)";
-
-          // Simulate booking API call
-          setTimeout(() => {
-            const roomTypeText = roomType
-              ? `for a ${roomType.replace("-", " ")}`
-              : "";
-            showNotification(
-              `Thank you, ${firstName}! Your booking inquiry ${roomTypeText} from ${checkIn} to ${checkOut} (${stayDays} nights) has been received. Our reservations team will contact you within 2 hours to confirm availability and finalize your luxury stay.`,
-              "success"
-            );
-            this.reset();
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
-            submitBtn.style.background = "";
-          }, 2000);
-        });
-
-      // Notification system
-      function showNotification(message, type = "info") {
-        const notification = document.createElement("div");
-        notification.style.cssText = `
+  // Notification system
+  function showNotification(message, type = "info") {
+    const notification = document.createElement("div");
+    notification.style.cssText = `
                 position: fixed;
                 top: 120px;
                 right: 20px;
@@ -1654,66 +1654,64 @@
                 transform: translateX(100%);
                 transition: transform 0.3s ease;
             `;
-        notification.textContent = message;
-        document.body.appendChild(notification);
+    notification.textContent = message;
+    document.body.appendChild(notification);
 
-        setTimeout(() => {
-          notification.style.transform = "translateX(0)";
-        }, 100);
+    setTimeout(() => {
+      notification.style.transform = "translateX(0)";
+    }, 100);
 
-        setTimeout(() => {
-          notification.style.transform = "translateX(100%)";
-          setTimeout(() => {
-            document.body.removeChild(notification);
-          }, 300);
-        }, 5000);
-      }
+    setTimeout(() => {
+      notification.style.transform = "translateX(100%)";
+      setTimeout(() => {
+        document.body.removeChild(notification);
+      }, 300);
+    }, 5000);
+  }
 
-      // Enhanced hover effects for cards
-      document
-        .querySelectorAll(".feature-card, .room-card, .testimonial-card")
-        .forEach((card) => {
-          card.addEventListener("mouseenter", function () {
-            this.style.transform = "translateY(-15px) scale(1.02)";
-          });
-
-          card.addEventListener("mouseleave", function () {
-            this.style.transform = "translateY(0) scale(1)";
-          });
-        });
-
-      // Parallax effect for hero section
-      window.addEventListener("scroll", () => {
-        const scrolled = window.pageYOffset;
-        const heroBackground = document.querySelector(".hero-bg");
-        if (heroBackground) {
-          heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
-        }
+  // Enhanced hover effects for cards
+  document
+    .querySelectorAll(".feature-card, .room-card, .testimonial-card")
+    .forEach((card) => {
+      card.addEventListener("mouseenter", function () {
+        this.style.transform = "translateY(-15px) scale(1.02)";
       });
 
-      // Auto-update copyright year
-      const currentYear = new Date().getFullYear();
-      document.querySelector(
-        ".footer-bottom p"
-      ).innerHTML = `&copy; ${currentYear} Green Haven Guest Lodge. All rights reserved. | Crafted with ❤️ for exceptional hospitality`;
-
-      // Set minimum date for booking form
-      const today = new Date().toISOString().split("T")[0];
-      document.getElementById("check-in").min = today;
-      document.getElementById("check-out").min = today;
-
-      // Auto-update check-out minimum date based on check-in
-      document
-        .getElementById("check-in")
-        .addEventListener("change", function () {
-          const checkInDate = new Date(this.value);
-          checkInDate.setDate(checkInDate.getDate() + 1);
-          document.getElementById("check-out").min = checkInDate
-            .toISOString()
-            .split("T")[0];
-        });
-      
+      card.addEventListener("mouseleave", function () {
+        this.style.transform = "translateY(0) scale(1)";
       });
-    </script>
+    });
+
+  // Parallax effect for hero section
+  window.addEventListener("scroll", () => {
+    const scrolled = window.pageYOffset;
+    const heroBackground = document.querySelector(".hero-bg");
+    if (heroBackground) {
+      heroBackground.style.transform = `translateY(${scrolled * 0.5}px)`;
+    }
+  });
+
+  // Auto-update copyright year
+  const currentYear = new Date().getFullYear();
+  document.querySelector(
+    ".footer-bottom p"
+  ).innerHTML = `&copy; ${currentYear} Green Haven Guest Lodge. All rights reserved. | Crafted with ❤️ for exceptional hospitality`;
+
+  // Set minimum date for booking form
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("check-in").min = today;
+  document.getElementById("check-out").min = today;
+
+  // Auto-update check-out minimum date based on check-in
+  document
+    .getElementById("check-in")
+    .addEventListener("change", function () {
+      const checkInDate = new Date(this.value);
+      checkInDate.setDate(checkInDate.getDate() + 1);
+      document.getElementById("check-out").min = checkInDate
+        .toISOString()
+        .split("T")[0];
+    });
+</script>
   </body>
 </html>
