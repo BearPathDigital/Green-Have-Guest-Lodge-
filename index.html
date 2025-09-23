@@ -1712,31 +1712,7 @@
             .toISOString()
             .split("T")[0];
         });
-
-      // Add special effects for premium feel
-      document.addEventListener("mousemove", (e) => {
-        const cursor = document.querySelector(".cursor");
-        if (!cursor) {
-          const newCursor = document.createElement("div");
-          newCursor.className = "cursor";
-          newCursor.style.cssText = `
-                    position: fixed;
-                    width: 20px;
-                    height: 20px;
-                    background: radial-gradient(circle, rgba(212, 175, 55, 0.3), transparent);
-                    border-radius: 50%;
-                    pointer-events: none;
-                    z-index: 9999;
-                    transition: all 0.1s ease;
-                `;
-          document.body.appendChild(newCursor);
-        }
-
-        const currentCursor = document.querySelector(".cursor");
-        if (currentCursor) {
-          currentCursor.style.left = e.clientX - 10 + "px";
-          currentCursor.style.top = e.clientY - 10 + "px";
-        }
+      
       });
     </script>
   </body>
